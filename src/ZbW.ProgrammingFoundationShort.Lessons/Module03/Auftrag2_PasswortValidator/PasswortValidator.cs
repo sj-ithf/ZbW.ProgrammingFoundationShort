@@ -18,14 +18,45 @@ public static class PasswortValidator
   {
     // TODO 1: string passwort; bool gueltig;
     //         do { ... } while (!gueltig);
+    bool accepted = false;
 
-    // TODO 2: In der Schleife Passwort einlesen (Console.ReadLine() ?? "")
+    do
+    {
 
-    // TODO 3: bool hatZiffer = false;
-    //         foreach (char zeichen in passwort) → char.IsDigit(zeichen) prüfen
 
-    // TODO 4: gueltig berechnen und konkrete Fehlermeldung ausgeben
+      // TODO 2: In der Schleife Passwort einlesen (Console.ReadLine() ?? "")
+      Console.WriteLine("Bitte Passwort eingeben");
+      string password = (Console.ReadLine() ?? "");
+      // TODO 3: bool hatZiffer = false;
+      //         foreach (char zeichen in passwort) → char.IsDigit(zeichen) prüfen
+      bool withLetter = false;
+      foreach (char zeichen in password)
+      {
+        if (char.IsDigit(zeichen))
+        {
+          withLetter = true;
+          break;
+        }
+      }
 
-    // TODO 5: Nach der Schleife Erfolgsmeldung ausgeben
+      accepted = password.Length >= 8 && withLetter;
+
+      if (!accepted)
+      {
+        if (password.Length < 8)
+        {
+          Console.WriteLine("zu kurz");
+        }
+        if (!withLetter)
+        {
+          Console.WriteLine("ohne Ziffer");
+        }
+      }
+      // TODO 4: gueltig berechnen und konkrete Fehlermeldung ausgeben
+
+      // TODO 5: Nach der Schleife Erfolgsmeldung ausgeben
+    } while (!accepted);
+    Console.WriteLine("Gültig");
+    
   }
 }

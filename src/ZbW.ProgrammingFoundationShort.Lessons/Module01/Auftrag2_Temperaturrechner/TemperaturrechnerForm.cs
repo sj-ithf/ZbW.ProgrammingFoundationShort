@@ -61,7 +61,7 @@ public partial class TemperaturrechnerForm : Form
     // TODO 7: Formel anwenden: celsius = (fahrenheit - 32) * 5.0 / 9.0
     double NumberCelsius = (NumberFahrenheit - 32) / 1.8;
     // TODO 8: Prüfen ob Ergebnis < AbsoluteZero → Warnung
-    if (NumberCelsius <= AbsolutZero)
+    if (NumberCelsius < AbsolutZero)
     {
       MessageBox.Show("Der Wert liegt unter dem absolutem Nulpunkt");
     }
