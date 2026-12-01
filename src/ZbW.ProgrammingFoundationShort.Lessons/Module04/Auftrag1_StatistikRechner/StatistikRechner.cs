@@ -17,6 +17,13 @@ public static class StatistikRechner
   {
     // TODO 1: int[5]-Array deklarieren
     //         5 Zahlen einlesen und im Array speichern
+    int[] numbers = new int[5];
+    Console.WriteLine("Gebe 5 Zahlen hintereinander ein");
+
+    for (int i = 0; i < numbers.Length; i++)
+    {
+
+    }
 
     // TODO 2: Methoden aufrufen und Ergebnis ausgeben
     //         Console.WriteLine($"Min: {Minimum(zahlen)}, Max: {Maximum(zahlen)}, Avg: {Average(zahlen):F2}");
